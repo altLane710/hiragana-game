@@ -41,7 +41,7 @@ const HomePage: React.FC = () => {
               <Button
                 size="small"
                 component={Link}
-                to="/study"
+                to="/characters"
                 fullWidth
                 variant="contained"
               >
@@ -65,7 +65,7 @@ const HomePage: React.FC = () => {
               <Button
                 size="small"
                 component={Link}
-                to="/study"
+                to="/characters"
                 fullWidth
                 variant="outlined"
               >
