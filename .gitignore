@@ -110,9 +110,6 @@ temp/
 *.sqlite
 *.sqlite3
 
-# Docker volumes
-docker/volumes/
-
 # Supabase local development
 .supabase/
 .branches

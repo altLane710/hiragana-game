@@ -8,9 +8,9 @@
 
 - **Frontend**: React + TypeScript + Vite + Material-UI
 - **Архитектура**: Feature-Sliced Design (FSD)
-- **База данных**: PostgreSQL (локально) / Supabase (продакшен)
+- **База данных**: Supabase (облачная PostgreSQL)
 - **Монорепозиторий**: npm workspaces
-- **Контейнеризация**: Docker
+- **Деплой**: GitHub Pages
 
 ## 🚀 Быстрый старт
 
@@ -18,8 +18,8 @@
 
 - Node.js 18+
 - npm или yarn
-- Docker и Docker Compose
 - Git
+- Supabase аккаунт (бесплатный)
 
 ### Установка и запуск
 
@@ -34,26 +34,29 @@
    npm install
    ```
 
-3. **Настройте базу данных:**
+3. **Настройте Supabase:**
+   - Создайте проект на [supabase.com](https://supabase.com)
+   - Скопируйте URL и анонимный ключ из настроек проекта
+   - Создайте таблицы по миграциям из `supabase/migrations/`
+
+4. **Настройте переменные окружения:**
    ```bash
-   npm run dev:setup
+   cp apps/web/.env.example apps/web/.env
+   # Впишите ваши Supabase ключи в .env файл
    ```
 
-4. **Запустите приложение:**
+5. **Запустите приложение:**
    ```bash
    npm run dev
    ```
 
-5. Откройте браузер и перейдите по адресу http://localhost:3000
+6. Откройте браузер и перейдите по адресу http://localhost:3000
 
 ## 📋 Доступные команды
 
 ### Разработка
 
 ```bash
-# Установка и настройка базы данных
-npm run dev:setup
-
 # Запуск приложения в режиме разработки
 npm run dev
 
@@ -65,34 +68,8 @@ npm run preview
 
 # Линтинг кода
 npm run lint
-```
 
-### Работа с базой данных
-
-```bash
-# Запуск PostgreSQL контейнера
-npm run db:up
-
-# Остановка PostgreSQL контейнера
-npm run db:down
-
-# Просмотр логов базы данных
-npm run db:logs
-
-# Применение миграций
-npm run db:migrate
-
-# Полный сброс базы данных
-npm run db:reset
-
-# Настройка базы данных
-npm run db:setup
-```
-
-### Очистка
-
-```bash
-# Очистка всех пакетов
+# Очистка сборки
 npm run clean
 ```
 
@@ -111,27 +88,42 @@ hiragana-game/
 ├── packages/
 │   ├── shared/              # Общие типы и константы
 │   ├── data/                # Данные символов
-│   └── database/            # Абстракции базы данных
-├── docker/postgres/         # Локальная PostgreSQL
-├── supabase/               # Конфигурация Supabase
-└── scripts/                # Скрипты инициализации
+│   └── database/            # Supabase абстракции
+└── supabase/               # Конфигурация Supabase
+    ├── migrations/         # Миграции базы данных
+    └── config.toml         # Конфигурация проекта
 ```
 
 ## 🔧 Конфигурация
 
-### Локальная разработка
+### Supabase настройка
 
-- **База данных**: PostgreSQL в Docker контейнере
-- **Порт**: 5432 (проброшен из контейнера)
-- **Учетные данные**:
-  - Пользователь: `hiragana_app`
-  - Пароль: `app_password`
-  - База данных: `hiragana_game`
+1. **Создайте проект** на [supabase.com](https://supabase.com)
+2. **Выполните миграции:**
+   ```bash
+   supabase db push
+   ```
+3. **Настройте аутентификацию** (опционально для будущих фич)
+4. **Включите Row Level Security** для продакшена
+
+### Переменные окружения
+
+Создайте файл `apps/web/.env`:
+
+```env
+# Supabase Configuration
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
+
+# Application Configuration
+VITE_APP_NAME="Hiragana Game"
+VITE_APP_VERSION="0.1.0"
+```
 
 ### Продакшен
 
-- **База данных**: Supabase
-- **Деплой**: GitHub Pages + Supabase
+- **Фронтенд**: GitHub Pages (статические файлы)
+- **База данных**: Supabase (бесплатный tier)
 - **CI/CD**: GitHub Actions
 
 ## 🎯 Планируемые возможности

@@ -12,14 +12,8 @@
     "dev": "npm run --workspace=web dev",
     "test": "npm run --workspaces --if-present test",
     "lint": "npm run --workspaces --if-present lint",
-    "db:setup": "bash scripts/db-setup.sh",
-    "db:migrate": "bash scripts/db-migrate.sh",
-    "db:reset": "bash scripts/db-reset.sh",
-    "db:up": "docker-compose -f docker/postgres/docker-compose.yml up -d",
-    "db:down": "docker-compose -f docker/postgres/docker-compose.yml down",
-    "db:logs": "docker-compose -f docker/postgres/docker-compose.yml logs -f postgres",
-    "dev:setup": "npm run db:setup && npm run db:migrate",
-    "clean": "npm run --workspaces --if-present clean"
+    "clean": "npm run --workspaces --if-present clean",
+    "setup": "echo 'Настройка завершена! Используйте: npm run dev'"
   },
   "keywords": [
     "hiragana",
