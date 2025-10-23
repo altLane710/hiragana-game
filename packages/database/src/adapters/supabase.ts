@@ -9,12 +9,7 @@ import {
   MasteryLevel,
   StudyMode,
 } from "@hiragana-game/shared";
-import {
-  ICharacterRepository,
-  IUserProgressRepository,
-  IStudySessionRepository,
-  DatabaseConfig,
-} from "../types";
+import { DatabaseConfig } from "../types";
 
 export class SupabaseAdapter {
   private supabase: SupabaseClient;

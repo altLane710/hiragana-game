@@ -25,7 +25,8 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "typescript": "^5.0.0",
-    "@types/node": "^20.0.0"
+    "@types/node": "^20.0.0",
+    "supabase": "^2.53.6",
+    "typescript": "^5.0.0"
   }
 }

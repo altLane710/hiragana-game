@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 import { DatabaseEnvironment } from "@hiragana-game/shared";
 import { DatabaseConfig, IDatabaseFactory } from "./types";
 import { SupabaseAdapter } from "./adapters/supabase";
@@ -9,11 +11,10 @@ export class DatabaseClient implements IDatabaseFactory {
   constructor() {
     this.config = {
       environment:
-        (process.env.NODE_ENV as DatabaseEnvironment) ||
+        (import.meta.env.NODE_ENV as DatabaseEnvironment) ||
         DatabaseEnvironment.DEVELOPMENT,
-      connectionString: process.env.DATABASE_URL,
-      supabaseUrl: process.env.VITE_SUPABASE_URL,
-      supabaseAnonKey: process.env.VITE_SUPABASE_ANON_KEY,
+      supabaseUrl: import.meta.env.VITE_SUPABASE_URL,
+      supabaseAnonKey: import.meta.env.VITE_SUPABASE_ANON_KEY,
     };
   }
 

@@ -1,5 +1,9 @@
-import { Character, CharacterType, CharacterCategory } from "@/shared";
-import { databaseClient } from "@/database";
+import {
+  Character,
+  CharacterType,
+  CharacterCategory,
+} from "@hiragana-game/shared";
+import { databaseClient } from "@hiragana-game/database";
 
 // Сервис для работы с символами через Supabase
 export class CharacterService {
@@ -8,7 +12,7 @@ export class CharacterService {
   // Получение всех символов
   async getAllCharacters(): Promise<Character[]> {
     try {
-      return await this.characterRepo.getAll();
+      return await this.characterRepo.getAllCharacters();
     } catch (error) {
       console.error("Error fetching characters:", error);
       // Временно возвращаем пустой массив если БД недоступна
@@ -19,7 +23,7 @@ export class CharacterService {
   // Получение символов по типу (hiragana/katakana)
   async getCharactersByType(type: CharacterType): Promise<Character[]> {
     try {
-      return await this.characterRepo.getByType(type);
+      return await this.characterRepo.getCharactersByType(type);
     } catch (error) {
       console.error(`Error fetching ${type} characters:`, error);
       return [];
@@ -31,7 +35,7 @@ export class CharacterService {
     category: CharacterCategory
   ): Promise<Character[]> {
     try {
-      return await this.characterRepo.getByCategory(category);
+      return await this.characterRepo.getCharactersByCategory(category);
     } catch (error) {
       console.error(`Error fetching ${category} characters:`, error);
       return [];
@@ -41,7 +45,7 @@ export class CharacterService {
   // Получение символа по ID
   async getCharacterById(id: string): Promise<Character | null> {
     try {
-      return await this.characterRepo.getById(id);
+      return await this.characterRepo.getCharacterById(id);
     } catch (error) {
       console.error(`Error fetching character ${id}:`, error);
       return null;

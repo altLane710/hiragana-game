@@ -6,9 +6,12 @@ import {
   ToggleButtonGroup,
   Container,
 } from "@mui/material";
-import { CharacterType, CharacterCategory } from "@/shared";
-import { HIRAGANA_CATEGORIES, KATAKANA_CATEGORIES } from "@/shared";
-import { CharacterGrid } from "@/widgets/CharacterGrid";
+import { CharacterType, CharacterCategory } from "@hiragana-game/shared";
+import {
+  HIRAGANA_CATEGORIES,
+  KATAKANA_CATEGORIES,
+} from "@hiragana-game/shared";
+// import { CharacterGrid } from "@/widgets/CharacterGrid";
 import { characterService } from "@/services/characterService";
 
 const CharactersPage: React.FC = () => {
@@ -144,13 +147,13 @@ const CharactersPage: React.FC = () => {
         </Box>
 
         {/* Сетка символов */}
-        <CharacterGrid
+        {/* <CharacterGrid
           characters={characters}
           loading={loading}
           error={error}
           onCharacterClick={handleCharacterClick}
           showProgress={false}
-        />
+        /> */}
       </Box>
     </Container>
   );

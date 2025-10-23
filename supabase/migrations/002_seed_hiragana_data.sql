@@ -1,7 +1,7 @@
 -- Заполнение таблицы characters данными хираганы
 
 -- Вставка базовых символов хираганы
-INSERT INTO characters (id, character, romaji, category, difficulty, type) VALUES
+INSERT INTO hiragana_app.characters (id, character, romaji, category, difficulty, type) VALUES
 -- Гласные (あ-お)
 ('hiragana_a', 'あ', 'a', 'basic', 1, 'hiragana'),
 ('hiragana_i', 'い', 'i', 'basic', 1, 'hiragana'),
@@ -75,12 +75,12 @@ SELECT
     COUNT(*) as total_characters,
     COUNT(CASE WHEN type = 'hiragana' THEN 1 END) as hiragana_count,
     COUNT(CASE WHEN type = 'katakana' THEN 1 END) as katakana_count
-FROM characters;
+FROM hiragana_app.characters;
 
 -- Показать распределение по категориям
 SELECT
     category,
     COUNT(*) as count
-FROM characters
+FROM hiragana_app.characters
 GROUP BY category
 ORDER BY category;
