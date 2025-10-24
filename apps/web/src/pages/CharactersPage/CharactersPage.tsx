@@ -6,12 +6,16 @@ import {
   ToggleButtonGroup,
   Container,
 } from "@mui/material";
-import { CharacterType, CharacterCategory } from "@hiragana-game/shared";
+import {
+  CharacterType,
+  CharacterCategory,
+  Character,
+} from "@hiragana-game/shared";
 import {
   HIRAGANA_CATEGORIES,
   KATAKANA_CATEGORIES,
 } from "@hiragana-game/shared";
-// import { CharacterGrid } from "@/widgets/CharacterGrid";
+import { CharacterGrid } from "@/widgets/CharacterGrid";
 import { characterService } from "@/services/characterService";
 
 const CharactersPage: React.FC = () => {
@@ -21,29 +25,19 @@ const CharactersPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<CharacterCategory>(
     CharacterCategory.BASIC
   );
-  const [characters, setCharacters] = useState<any[]>([]);
+  const [characters, setCharacters] = useState<Character[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Загрузка символов при изменении типа или категории
+  // Загрузка символов при изменении типа
   useEffect(() => {
     const loadCharacters = async () => {
       setLoading(true);
       setError(null);
 
       try {
-        let data: any[] = [];
-
-        if (selectedCategory === CharacterCategory.BASIC) {
-          // Загружаем все символы выбранного типа
-          data = await characterService.getCharactersByType(selectedType);
-        } else {
-          // Загружаем символы выбранной категории
-          data = await characterService.getCharactersByCategory(
-            selectedCategory
-          );
-        }
-
+        // Загружаем все символы выбранного типа
+        const data = await characterService.getCharactersByType(selectedType);
         setCharacters(data);
       } catch (err) {
         console.error("Error loading characters:", err);
@@ -54,7 +48,7 @@ const CharactersPage: React.FC = () => {
     };
 
     loadCharacters();
-  }, [selectedType, selectedCategory]);
+  }, [selectedType]);
 
   const handleTypeChange = (
     event: React.MouseEvent<HTMLElement>,
@@ -87,7 +81,7 @@ const CharactersPage: React.FC = () => {
     return categories[selectedCategory];
   };
 
-  const handleCharacterClick = (character: any) => {
+  const handleCharacterClick = (character: Character) => {
     console.log("Clicked character:", character);
     // Здесь можно добавить логику для перехода к изучению символа
   };
@@ -147,13 +141,13 @@ const CharactersPage: React.FC = () => {
         </Box>
 
         {/* Сетка символов */}
-        {/* <CharacterGrid
+        <CharacterGrid
           characters={characters}
           loading={loading}
           error={error}
           onCharacterClick={handleCharacterClick}
           showProgress={false}
-        /> */}
+        />
       </Box>
     </Container>
   );
